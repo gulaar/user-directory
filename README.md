@@ -50,7 +50,7 @@ user-directory/
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/gulaar/user-directory.git
 ```
 
 Navigate to the project:
@@ -93,7 +93,7 @@ npm test
 
 ## Live Demo
 
-[View User Directory](YOUR_GITHUB_PAGES_URL)
+[View User Directory](https://gulaar.github.io/user-directory/)
 
 ## Reflection
 
