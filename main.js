@@ -1,31 +1,15 @@
 import { getUsers } from "./users.js";
 import { getPosts } from "./js/posts.js";
 import { renderUsers, renderPosts } from "./ui.js";
-
+import { sortUsers } from "./js/filter.js";
 let users = [];
 const sortSelect = document.getElementById("sort");
 const message = document.getElementById("message");
-function sortUsers() {
-    const sortBy = sortSelect.value;
-    const sortedUsers = [...users];
-    if (sortBy === "name") {
-        sortedUsers.sort((a, b) =>
-            a.name.localeCompare(b.name)
-        );
-    } else if (sortBy === "city") {
-        sortedUsers.sort((a, b) =>
-            a.address.city.localeCompare(b.address.city)
-        );
-    }
-
-    return sortedUsers;
-}
 
 function displayUsers() {
-    const sortedUsers = sortUsers();
+    const sortedUsers = sortUsers(users, sortSelect.value);
     renderUsers(sortedUsers, handleUserClick);
 }
-
 async function handleUserClick(user, postsContainer) {
     if (postsContainer.dataset.loaded === "true") {
         postsContainer.hidden = !postsContainer.hidden;
@@ -57,7 +41,6 @@ async function init() {
         displayUsers();
 
         message.textContent = "Users loaded successfully!";
-
     } catch (error) {
         message.textContent = "Error: " + error.message;
     }
