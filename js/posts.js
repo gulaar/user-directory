@@ -5,9 +5,7 @@ export async function getPosts(userId) {
     if (cachedPosts !== null) {
         return JSON.parse(cachedPosts);
     }
-    const response = await fetch(
-        `${API_URL}/posts?userId=${userId}`
-    );
+    const response = await fetch(`${API_URL}/posts?userId=${userId}`);
     if (!response.ok) {
         throw new Error("Failed to fetch posts");
     }

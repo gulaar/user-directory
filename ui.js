@@ -1,7 +1,7 @@
 export function renderUsers(users, onUserClick) {
     const usersContainer = document.getElementById("users");
     usersContainer.innerHTML = "";
-    users.forEach(user => {
+    users.forEach((user) => {
         const userDiv = document.createElement("div");
         userDiv.style.border = "1px solid gray";
         userDiv.style.padding = "10px";
@@ -32,7 +32,7 @@ export function renderPosts(container, posts) {
     const heading = document.createElement("h4");
     heading.textContent = "Post Titles:";
     container.appendChild(heading);
-    posts.forEach(post => {
+    posts.forEach((post) => {
         const postTitle = document.createElement("p");
         postTitle.textContent = post.title;
         container.appendChild(postTitle);
